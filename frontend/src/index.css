@@ -1,0 +1,274 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+/* Remove mobile tap highlight everywhere */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Remove default browser focus outline globally,
+   but keep accessibility for keyboard users via :focus-visible */
+*:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Optional but recommended for accessibility:
+   still show a focus ring for keyboard navigation only */
+*:focus-visible {
+  outline: 2px solid #F1701A;
+  outline-offset: 2px;
+}
+/* Remove blue border/ring from hero slider buttons */
+.hero-slider button,
+.hero-slider button:focus,
+.hero-slider button:focus-visible,
+.hero-slider button:active {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* If using Tailwind ring utilities */
+.hero-slider button {
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+}
+
+/* Kill default active/focus blue glow on buttons, links, inputs */
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+button:focus,
+button:active,
+a:focus,
+a:active,
+input:focus,
+input:active,
+textarea:focus,
+textarea:active {
+  outline: none;
+  box-shadow: none;
+}
+
+@theme {
+  --font-sans: "Poppins", system-ui, sans-serif;
+
+  --color-navy: #0e1f4b;
+  --color-navy-50: #ffffff;
+  --color-navy-100: #eef0f7;
+  --color-navy-400: #1e4b8f;
+  --color-navy-600: #16295c;
+  --color-navy-700: #0e1f4b;
+  --color-navy-800: #0a1738;
+  --color-navy-900: #0e1f4b;
+
+  --color-brick: #f1701a;
+  --color-brick-50: #fff3ea;
+  --color-brick-100: #ffe3cc;
+  --color-brick-400: #f98f3f;
+  --color-brick-500: #f1701a;
+  --color-brick-600: #d65e10;
+  --color-brick-700: #b44c0c;
+
+  --radius-xl2: 1.25rem;
+
+  --shadow-card: 0 4px 20px rgba(14, 31, 75, 0.08);
+  --shadow-panel: 0 20px 50px rgba(14, 31, 75, 0.18);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-navy-900);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------------------------------------------------------- */
+/* Remove ALL browser default focus/active blue outlines       */
+/* ---------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-touch-callout: none;
+}
+
+*:focus,
+*:focus-visible,
+*:focus-within,
+*:active {
+  outline: none !important;
+  box-shadow: none !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-color: transparent !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+button,
+a,
+input,
+textarea,
+select,
+[role="button"] {
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+button:focus,
+button:focus-visible,
+button:active,
+a:focus,
+a:focus-visible,
+a:active,
+input:focus,
+input:focus-visible,
+textarea:focus,
+textarea:focus-visible,
+select:focus,
+select:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-color: transparent !important;
+}
+
+
+/* Reusable underline accent used under section eyebrows/headings */
+.accent-underline {
+  position: relative;
+}
+.accent-underline::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -10px;
+  width: 46px;
+  height: 3px;
+  border-radius: 999px;
+  background: #f1701a;
+}
+/* ============================================================
+   Built Brick India — Premium Animation System
+   Pure CSS + IntersectionObserver (via Reveal.jsx). No new
+   dependencies. Import this file ONCE, at your app root
+   (e.g. main.jsx / App.jsx) so it applies on every page.
+   ============================================================ */
+
+:root {
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------------------------------------------------------- */
+/* Scroll-reveal — driven by <Reveal> / data-reveal attribute */
+/* ---------------------------------------------------------- */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition-property: opacity, transform;
+  transition-timing-function: var(--ease-premium);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+[data-reveal="down"]  { transform: translateY(-22px); }
+[data-reveal="left"]  { transform: translateX(34px); }
+[data-reveal="right"] { transform: translateX(-34px); }
+[data-reveal="zoom"]  { transform: scale(0.94); }
+[data-reveal="scale"] { transform: scale(0.96) translateY(14px); }
+
+/* shrink travel distance a touch on small screens */
+@media (max-width: 640px) {
+  [data-reveal]         { transform: translateY(16px); }
+  [data-reveal="down"]  { transform: translateY(-14px); }
+  [data-reveal="left"]  { transform: translateX(18px); }
+  [data-reveal="right"] { transform: translateX(-18px); }
+  [data-reveal="zoom"]  { transform: scale(0.97); }
+  [data-reveal="scale"] { transform: scale(0.98) translateY(10px); }
+}
+
+/* ---------------------------------------------------------- */
+/* Page-load sequence — navbar + hero (plays immediately,     */
+/* no scroll needed). Stagger with an inline animationDelay.  */
+/* ---------------------------------------------------------- */
+
+@keyframes fadeUpIn {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeDownIn {
+  from { opacity: 0; transform: translateY(-18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeScaleIn {
+  from { opacity: 0; transform: scale(0.95) translateY(14px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes fadeLeftIn {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeRightIn {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-up    { opacity: 0; animation: fadeUpIn 750ms var(--ease-premium) forwards; }
+.animate-fade-down  { opacity: 0; animation: fadeDownIn 650ms var(--ease-premium) forwards; }
+.animate-fade-scale { opacity: 0; animation: fadeScaleIn 800ms var(--ease-premium) forwards; }
+.animate-fade-left  { opacity: 0; animation: fadeLeftIn 750ms var(--ease-premium) forwards; }
+.animate-fade-right { opacity: 0; animation: fadeRightIn 750ms var(--ease-premium) forwards; }
+
+/* ---------------------------------------------------------- */
+/* Small hover polish helper (optional, opt-in via className) */
+/* ---------------------------------------------------------- */
+
+.hover-lift {
+  transition: transform 260ms var(--ease-premium), box-shadow 260ms var(--ease-premium);
+}
+.hover-lift:hover {
+  transform: translateY(-3px);
+}
+
+/* ---------------------------------------------------------- */
+/* Reduced motion — content stays visible, movement is cut    */
+/* ---------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  .animate-fade-up,
+  .animate-fade-down,
+  .animate-fade-scale,
+  .animate-fade-left,
+  .animate-fade-right {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hover-lift:hover {
+    transform: none;
+  }
+}
