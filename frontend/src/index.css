@@ -90,6 +90,8 @@ textarea:active {
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -97,6 +99,8 @@ body {
   color: var(--color-navy-900);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 /* ---------------------------------------------------------- */

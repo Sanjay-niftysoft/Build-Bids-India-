@@ -375,7 +375,7 @@ function ProcessSteps() {
 /* ------------------------------------------------------------------ */
 function TwoPaths({ onOpenModal }) {
   return (
-    <section className="relative py-20 lg:py-28" style={{ backgroundColor: "var(--c-bg-muted)" }}>
+    <section className="relative py-20 lg:py-28 overflow-hidden" style={{ backgroundColor: "var(--c-bg-muted)" }}>
       <AmbientShapes variant="light" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">

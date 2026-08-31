@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   Building2,
   HardHat,
@@ -204,9 +205,9 @@ function Eyebrow({ children }) {
   );
 }
 
-function PrimaryButton({ children, onClick, style = {}, ...rest }) {
+function PrimaryButton({ children, as: Tag = "button", onClick, style = {}, ...rest }) {
   return (
-    <button
+    <Tag
       onClick={onClick}
       onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "var(--c-accent-strong)")}
       onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "var(--c-accent)")}
@@ -215,13 +216,13 @@ function PrimaryButton({ children, onClick, style = {}, ...rest }) {
       {...rest}
     >
       {children}
-    </button>
+    </Tag>
   );
 }
 
-function SecondaryButton({ children, dark = false, ...rest }) {
+function SecondaryButton({ children, as: Tag = "button", dark = false, ...rest }) {
   return (
-    <button
+    <Tag
       className="inline-flex items-center gap-2 rounded-xl px-7 py-3.5 text-sm font-bold transition-all duration-300 ease-out hover:-translate-y-[2px]"
       style={{
         color: dark ? "var(--c-text-inverse)" : "var(--c-text-primary)",
@@ -231,7 +232,7 @@ function SecondaryButton({ children, dark = false, ...rest }) {
       {...rest}
     >
       {children}
-    </button>
+    </Tag>
   );
 }
 
@@ -346,26 +347,26 @@ function WhoWeAre() {
     <section id="who-we-are" className="relative py-20 lg:py-28" style={{ backgroundColor: "var(--c-bg)" }}>
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2">
-          {/* Visual — placeholder image with graceful icon fallback */}
+          {/* Visual — aspect-ratio box so the full image is always visible, never cropped */}
           <RevealImage className="order-2 lg:order-1">
-            <div
-              className="relative overflow-hidden rounded-3xl"
-              style={{ border: "1px solid var(--c-border)", backgroundColor: "var(--c-bg-muted)" }}
-            >
-              <img
-                src="/about.png"
-                alt="BBI team reviewing a construction requirement"
-                className="h-[360px] w-full object-cover sm:h-[420px]"
-                onError={(e) => {
-                  e.currentTarget.style.display = "none";
-                  const fb = e.currentTarget.parentElement.querySelector(".about-fallback");
-                  if (fb) fb.style.display = "flex";
-                }}
-              />
-              <div className="about-fallback hidden h-[360px] w-full items-center justify-center sm:h-[420px]" style={{ backgroundColor: "var(--c-bg-muted)" }}>
-                <Boxes size={56} strokeWidth={1.5} style={{ color: "var(--c-border)" }} />
-              </div>
-            </div>
+  <div
+    className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl sm:aspect-[16/11]"
+    style={{ border: "1px solid var(--c-border)", backgroundColor: "var(--c-bg-muted)" }}
+  >
+    <img
+      src="/about.png"
+      alt="BBI team reviewing a construction requirement"
+      className="h-full w-full scale-110 object-cover object-center"
+      onError={(e) => {
+        e.currentTarget.style.display = "none";
+        const fb = e.currentTarget.parentElement.querySelector(".about-fallback");
+        if (fb) fb.style.display = "flex";
+      }}
+    />
+    <div className="about-fallback hidden absolute inset-0 h-full w-full items-center justify-center" style={{ backgroundColor: "var(--c-bg-muted)" }}>
+      <Boxes size={56} strokeWidth={1.5} style={{ color: "var(--c-border)" }} />
+    </div>
+  </div>
 
             <div
               className="mt-5 flex items-center gap-4 rounded-2xl px-6 py-4"
@@ -381,8 +382,8 @@ function WhoWeAre() {
             </div>
           </RevealImage>
 
-          {/* Copy */}
-          <div className="order-1 lg:order-2">
+          {/* Copy — now centered */}
+          <div className="order-1 lg:order-2 text-center">
             <Eyebrow>Who We Are</Eyebrow>
             <Reveal
               as="h2"
@@ -395,19 +396,25 @@ function WhoWeAre() {
             <Reveal
               as="p"
               delay={160}
-              className="mt-6 text-base font-medium leading-relaxed sm:text-lg"
+              className="mx-auto mt-6 max-w-xl text-base font-medium leading-relaxed sm:text-lg"
               style={{ color: "var(--c-text-secondary)" }}
             >
               Build Bids India is positioned directly in the middle of builders, sub-contractors, and material or labor suppliers. We act as the trusted connection layer, making sure genuine requirements get matched with dependable businesses fast without broker markups.
             </Reveal>
 
-            <div className="mt-9 space-y-3">
+            {/* Checklist — left-aligned as a single block. Each row used to be
+                individually `justify-center`d, which centers icon+text within
+                that row's own width; since the three lines have different
+                lengths, every icon landed at a different x position. Now the
+                block itself is centered (mx-auto) but rows inside share one
+                consistent left edge, so icons line up top-to-bottom. */}
+            <div className="mx-auto mt-9 max-w-xl space-y-3">
               {[
                 "We connect builder bids and subcontractor bids to verified suppliers",
                 "Full end-to-end support throughout your tendering process",
                 "Once you become a verified supplier/contractor, we connect you to live project requirements",
               ].map((text, i) => (
-                <Reveal key={text} index={i} step={80} delay={220} className="flex items-start gap-3">
+                <Reveal key={text} index={i} step={80} delay={220} className="flex items-start gap-3 text-left">
                   <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "var(--c-accent-soft)", color: "var(--c-accent)" }}>
                     <CheckCircle2 size={14} strokeWidth={2.5} />
                   </div>
@@ -418,8 +425,12 @@ function WhoWeAre() {
           </div>
         </div>
 
-        {/* Role cards — 5 grids layout */}
-        <div className="mt-24 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
+        {/* Role cards — 5 items. lg:grid-cols-5 forced all five into one
+            cramped row at 1024px, wrapping text awkwardly. Now it flows
+            1 col on mobile, 2 cols on tablet, and 3 cols from lg up, so
+            5 items settle into a natural 3-then-2 layout with more
+            breathing room per card. */}
+        <div className="mt-24 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {ROLES.map(({ icon: Icon, title, desc }, i) => (
             <Reveal
               key={title}
@@ -443,13 +454,12 @@ function WhoWeAre() {
     </section>
   );
 }
-
 /* ------------------------------------------------------------------ */
 /* 3. Why Choose BBI                                                    */
 /* ------------------------------------------------------------------ */
 function WhyChooseBBI() {
   return (
-    <section className="relative py-20 lg:py-28" style={{ backgroundColor: "var(--c-bg-muted)" }}>
+    <section className="relative py-20 lg:py-28 overflow-hidden" style={{ backgroundColor: "var(--c-bg-muted)" }}>
       <AmbientShapes variant="light" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
@@ -501,7 +511,10 @@ function AboutCTA({ onOpenModal }) {
         <AmbientShapes variant="dark" />
         <div className="relative">
           <p className="text-xs font-bold uppercase tracking-[0.22em]" style={{ color: "var(--c-text-inverse-muted)" }}>Get Started</p>
-          <h2 className="mx-auto mt-3 max-w-2xl text-3xl font-black leading-tight sm:text-4xl" style={{ color: "var(--c-text-inverse)" }}>
+          <h2
+            className="mx-auto mt-3 max-w-2xl text-3xl font-black leading-tight sm:text-4xl"
+            style={{ color: "var(--c-text-inverse)" }}
+          >
             Ready to Post a Requirement or List Your Availability?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm font-medium sm:text-base" style={{ color: "var(--c-text-inverse-muted)" }}>
@@ -510,12 +523,12 @@ function AboutCTA({ onOpenModal }) {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <PrimaryButton onClick={() => onOpenModal("product")}>
+            <PrimaryButton as={Link} to="/procurement">
               <Send size={18} className="rotate-45" />
-              Post a Requirement
+              Procurement
             </PrimaryButton>
-            <SecondaryButton dark onClick={() => onOpenModal("manpower")}>
-              List Your Availability
+            <SecondaryButton as={Link} to="/contact" dark>
+              Contact Us
             </SecondaryButton>
           </div>
         </div>

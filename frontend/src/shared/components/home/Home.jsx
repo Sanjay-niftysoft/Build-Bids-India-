@@ -283,7 +283,25 @@ export default function Home() {
   const navigate = useNavigate();
 
   const openModal = (contextType) => {
-    navigate("/coming-soon");
+    // Map every modalType used on the home page to its correct route
+    const ROUTE_MAP = {
+      "Builder Bid":                    "/BuilderBidRegistration",
+      "Sub-Contractor Bid":             "/registration/sub-contractor-bid",
+      "Manpower Bid":                   "/registration/manpower-requirement",
+      "Manpower Supply Registration":   "/registration/manpower-supply",
+      "Material Supply Registration":   "/registration/material-supply",
+      "Equipment Rental Registration":  "/registration/equipment-rental",
+      "Consultant Registration":        "/registration/consultant",
+      "Tender Submission":              "/tender-submission",
+      "Contractor Bid Submission":      "/contractor-bid-submission",
+    };
+    const route = ROUTE_MAP[contextType];
+    if (route) {
+      navigate(route);
+    } else {
+      // fallback — should not happen if all modalTypes are mapped
+      navigate("/");
+    }
   };
 
   return (
@@ -372,7 +390,7 @@ function HeroSliderSection({ onOpenModal }) {
       {/* ── MOBILE: stacked — text on top, image below ── */}
       <div className="block sm:hidden">
         {/* Text content */}
-        <div className="px-5 pt-10 pb-6">
+        <div className="px-5 pt-10 pb-6 text-center">
           {HERO_SLIDES.map((slide, idx) => (
             <div
               key={idx}
@@ -387,17 +405,17 @@ function HeroSliderSection({ onOpenModal }) {
               <p className="text-sm font-medium leading-relaxed text-white/80">
                 {slide.text}
               </p>
-              <div className="flex flex-col gap-3 pt-2">
+              <div className="flex flex-col items-center gap-3 pt-2">
                 <button
                   onClick={() => onOpenModal(slide.modalType)}
-                  className="inline-flex items-center justify-center gap-2 rounded bg-[#F1701A] px-6 py-3 text-sm font-bold text-white shadow-md"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded bg-[#F1701A] px-6 py-3 text-sm font-bold text-white shadow-md"
                 >
                   <Send size={14} className="rotate-45" />
                   {slide.ctaText}
                 </button>
                 <a
                   href="#our-bids"
-                  className="inline-flex items-center justify-center gap-2 rounded border border-white/40 bg-white/10 px-6 py-3 text-sm font-bold text-white"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded border border-white/40 bg-white/10 px-6 py-3 text-sm font-bold text-white"
                 >
                   Explore Bids <ChevronRight size={14} />
                 </a>
@@ -406,8 +424,8 @@ function HeroSliderSection({ onOpenModal }) {
           ))}
         </div>
 
-        {/* Image shown BELOW text on mobile */}
-        <div className="relative w-full overflow-hidden" style={{ height: "220px" }}>
+        {/* Image shown BELOW text on mobile — full-bleed, fully covers the frame */}
+        <div className="relative w-full overflow-hidden" style={{ height: "260px" }}>
           {HERO_SLIDES.map((slide, idx) => (
             <div
               key={idx}
@@ -417,7 +435,7 @@ function HeroSliderSection({ onOpenModal }) {
               <img
                 src={slide.bgImage}
                 alt={slide.title}
-                className="h-full w-full object-cover object-center"
+                className="block h-full w-full object-cover object-center"
                 onError={(e) => { e.currentTarget.style.display = "none"; }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0E1F4B]/60 to-transparent" />
@@ -426,7 +444,7 @@ function HeroSliderSection({ onOpenModal }) {
         </div>
 
         {/* Mobile slider controls */}
-        <div className="flex items-center justify-center gap-3 py-4">
+        <div className="flex items-center justify-center gap-3 py-4 -mt-5 relative z-10">
           <button onClick={prevSlide} aria-label="Previous Slide"
             className="flex h-7 w-7 items-center justify-center rounded border border-white/40 bg-black/20 text-white">
             <ChevronLeft size={14} />
@@ -535,15 +553,15 @@ function AboutSection({ onOpenModal }) {
               <img
                 src="/img.png"
                 alt="Build Bid India — Trusted Construction Procurement Team"
-                className="h-[420px] w-full object-cover sm:h-[480px]"
+                className="h-[260px] w-full object-cover object-center sm:h-[420px] lg:h-[480px]"
                 onError={(e) => {
                   e.currentTarget.style.display = "none";
                 }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0E1F4B]/90 via-transparent to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-white">
-                <span className="text-xs font-bold text-[#F1701A] uppercase tracking-wider">INDIA'S TRUSTED CONSTRUCTION NETWORK</span>
-                <p className="mt-1 text-xl font-bold">Reliable Procurement. Better Projects.</p>
+                <span className="text-xs font-bold text-white sm:text-[#F1701A] uppercase tracking-wider">INDIA'S TRUSTED CONSTRUCTION NETWORK</span>
+                <p className="mt-1 text-xl font-bold text-white">Reliable Procurement. Better Projects.</p>
               </div>
             </div>
 
@@ -560,7 +578,7 @@ function AboutSection({ onOpenModal }) {
           </div>
 
           {/* Right Column: Narrative */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-6 text-center sm:text-left">
             <Reveal>
               <h2 className="mt-3 text-3xl font-extrabold text-[#0E1F4B] sm:text-4xl lg:text-5xl leading-tight">
                 India's Trusted Construction Procurement Network
@@ -578,45 +596,45 @@ function AboutSection({ onOpenModal }) {
             </Reveal>
 
             {/* Vision, Mission, Objective Cards Grid */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 pt-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 pt-2 text-left">
               <div className="rounded-2xl border border-[#0E1F4B]/15 bg-white p-5 shadow-sm">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0E1F4B] text-white mb-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0E1F4B] text-white mb-3 mx-auto sm:mx-0">
                   <Eye size={20} />
                 </div>
-                <h3 className="text-base font-bold text-[#0E1F4B]">Our Vision</h3>
-                <p className="mt-1 text-xs text-[#0E1F4B]/70 leading-relaxed font-medium">
+                <h3 className="text-base font-bold text-[#0E1F4B] text-center sm:text-left">Our Vision</h3>
+                <p className="mt-1 text-xs text-[#0E1F4B]/70 leading-relaxed font-medium text-center sm:text-left">
                   To be India's most trusted network for verified suppliers, contractors, and
                   skilled construction manpower.
                 </p>
               </div>
 
               <div className="rounded-2xl border border-[#0E1F4B]/15 bg-white p-5 shadow-sm">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F1701A] text-white mb-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F1701A] text-white mb-3 mx-auto sm:mx-0">
                   <Target size={20} />
                 </div>
-                <h3 className="text-base font-bold text-[#0E1F4B]">Our Mission</h3>
-                <p className="mt-1 text-xs text-[#0E1F4B]/70 leading-relaxed font-medium">
+                <h3 className="text-base font-bold text-[#0E1F4B] text-center sm:text-left">Our Mission</h3>
+                <p className="mt-1 text-xs text-[#0E1F4B]/70 leading-relaxed font-medium text-center sm:text-left">
                   Deliver instant matching between genuine project requirements and reliable,
                   quality-assured suppliers — fast.
                 </p>
               </div>
 
               <div className="rounded-2xl border border-[#0E1F4B]/15 bg-white p-5 shadow-sm">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0E1F4B] text-white mb-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0E1F4B] text-white mb-3 mx-auto sm:mx-0">
                   <Compass size={20} />
                 </div>
-                <h3 className="text-base font-bold text-[#0E1F4B]">Platform Objective</h3>
-                <p className="mt-1 text-xs text-[#0E1F4B]/70 leading-relaxed font-medium">
+                <h3 className="text-base font-bold text-[#0E1F4B] text-center sm:text-left">Platform Objective</h3>
+                <p className="mt-1 text-xs text-[#0E1F4B]/70 leading-relaxed font-medium text-center sm:text-left">
                   A secure platform with organized registries ensuring zero commission,
                   full transparency, and dependable procurement outcomes.
                 </p>
               </div>
             </div>
 
-            <Reveal delay={200} className="pt-4 flex flex-wrap items-center gap-4">
+            <Reveal delay={200} className="pt-4 flex flex-col sm:flex-row flex-wrap items-center justify-center sm:justify-start gap-4">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#0E1F4B] px-7 py-3.5 text-sm font-bold text-white shadow-md transition-all duration-300 hover:bg-[#F1701A] hover:-translate-y-0.5"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#0E1F4B] px-7 py-3.5 text-sm font-bold text-white shadow-md transition-all duration-300 hover:bg-[#F1701A] hover:-translate-y-0.5"
               >
                 Learn More About Us
                 <ArrowRight size={16} />
@@ -624,7 +642,7 @@ function AboutSection({ onOpenModal }) {
 
               <button
                 onClick={() => onOpenModal("Builder Bid")}
-                className="inline-flex items-center gap-2 rounded-xl border border-[#0E1F4B]/20 bg-white px-7 py-3.5 text-sm font-bold text-[#0E1F4B] transition-all duration-300 hover:bg-[#0E1F4B] hover:text-white"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-[#0E1F4B]/20 bg-white px-7 py-3.5 text-sm font-bold text-[#0E1F4B] transition-all duration-300 hover:bg-[#0E1F4B] hover:text-white"
               >
                 Submit Project Requirement
               </button>
@@ -666,7 +684,7 @@ function OurBidsSection({ onOpenModal }) {
               >
                 {/* Text Content */}
                 <Reveal
-                  className={`lg:col-span-7 space-y-5 ${isReversed ? "lg:order-2" : "lg:order-1"
+                  className={`lg:col-span-7 space-y-5 text-center sm:text-left ${isReversed ? "lg:order-2" : "lg:order-1"
                     }`}
                 >
                   <h3 className="text-2xl font-extrabold text-[#0E1F4B] sm:text-3xl lg:text-4xl leading-tight">
@@ -682,12 +700,12 @@ function OurBidsSection({ onOpenModal }) {
                   </p>
 
                   {/* Keyword tags — plain text, no card */}
-                  <div className="flex flex-wrap gap-x-2 gap-y-2 pt-1">
+                  <div className="flex flex-wrap justify-center sm:justify-start gap-x-2 gap-y-2 pt-1">
                     {bid.keywords.map((kw, i) => (
                       <span key={i} className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0E1F4B]">
                         <CheckCircle2 size={14} className="text-[#F1701A]" />
                         {kw}
-                        {i < bid.keywords.length - 1 && <span className="text-[#0E1F4B]/20 pl-1">|</span>}
+                        {i < bid.keywords.length - 1 && <span className="hidden sm:inline text-[#0E1F4B]/20 pl-1">|</span>}
                       </span>
                     ))}
                   </div>
@@ -695,7 +713,7 @@ function OurBidsSection({ onOpenModal }) {
                   <div className="pt-3">
                     <button
                       onClick={() => onOpenModal(bid.modalType)}
-                      className="inline-flex items-center gap-2 rounded-xl bg-[#0E1F4B] px-7 py-3.5 text-sm font-bold text-white transition-all hover:bg-[#F1701A] hover:-translate-y-0.5"
+                      className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#0E1F4B] px-7 py-3.5 text-sm font-bold text-white transition-all hover:bg-[#F1701A] hover:-translate-y-0.5"
                     >
                       Submit {bid.title}
                       <ArrowRight size={16} />
@@ -713,7 +731,7 @@ function OurBidsSection({ onOpenModal }) {
                     <img
                       src={bid.image}
                       alt={`${bid.title} — Build Bid India`}
-                      className="h-[340px] w-full object-cover sm:h-[380px]"
+                      className="h-[240px] w-full object-cover object-center sm:h-[340px] lg:h-[380px]"
                       onError={(e) => {
                         e.currentTarget.style.display = "none";
                       }}
@@ -738,8 +756,11 @@ function ManpowerBidsSection({ onOpenModal }) {
 
   return (
     <section className="relative overflow-hidden text-white">
-      {/* Full-bleed background image */}
-      <div className="absolute inset-0 z-0">
+      {/* Full-bleed background image — desktop/tablet only.
+          On mobile a busy dark-overlay background reads as broken/illegible,
+          so instead we stack: text first, then a clean full-cover image below,
+          matching the pattern used in the hero and Our Bids sections. */}
+      <div className="absolute inset-0 z-0 hidden sm:block">
         <img
           src={data.image}
           alt="Manpower Bids — Construction Workforce Sourcing"
@@ -751,26 +772,29 @@ function ManpowerBidsSection({ onOpenModal }) {
         <div className="absolute inset-0 bg-gradient-to-r from-[#0E1F4B]/95 via-[#0E1F4B]/70 to-[#0E1F4B]/20" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+      {/* Solid mobile background so text stays readable without the image behind it */}
+      <div className="absolute inset-0 z-0 bg-[#0E1F4B] sm:hidden" />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+        <div className="grid grid-cols-1 items-start gap-10 sm:gap-12 lg:grid-cols-12">
           {/* Left Narrative */}
-          <Reveal className="lg:col-span-6 space-y-5">
+          <Reveal className="lg:col-span-6 space-y-5 text-center sm:text-left">
             <h2 className="text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl leading-tight">
               {data.title}
             </h2>
 
-            <p className="text-base text-white/85 font-medium leading-relaxed max-w-xl">
+            <p className="text-base text-white/85 font-medium leading-relaxed max-w-xl mx-auto sm:mx-0">
               {data.what}
             </p>
 
-            <p className="text-base text-white/75 font-medium leading-relaxed max-w-xl">
+            <p className="text-base text-white/75 font-medium leading-relaxed max-w-xl mx-auto sm:mx-0">
               {data.how} Built for {data.who.toLowerCase()}
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-4">
+            <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-center justify-center sm:justify-start gap-4">
               <button
                 onClick={() => onOpenModal(data.modalType)}
-                className="inline-flex items-center gap-2.5 rounded-xl bg-[#F1701A] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition-all hover:bg-[#d65e10] hover:-translate-y-0.5"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl bg-[#F1701A] px-7 py-3.5 text-sm font-bold text-white shadow-lg transition-all hover:bg-[#d65e10] hover:-translate-y-0.5"
               >
                 <Users size={18} />
                 Submit Manpower Requirement
@@ -778,22 +802,35 @@ function ManpowerBidsSection({ onOpenModal }) {
 
               <button
                 onClick={() => onOpenModal("Manpower Supply Registration")}
-                className="inline-flex items-center gap-2.5 rounded-xl border border-white/40 bg-white/10 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition-all hover:bg-white hover:text-[#0E1F4B] hover:-translate-y-0.5"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl border border-white/40 bg-white/10 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition-all hover:bg-white hover:text-[#0E1F4B] hover:-translate-y-0.5"
               >
                 <UserCheck size={18} />
                 Become a Supplier
               </button>
+            </div>
+
+            {/* Mobile-only image — full-bleed cover, placed below the text content */}
+            <div className="relative -mx-4 mt-2 h-[220px] w-[calc(100%+2rem)] overflow-hidden sm:hidden">
+              <img
+                src={data.image}
+                alt="Manpower Bids — Construction Workforce Sourcing"
+                className="block h-full w-full object-cover object-center"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0E1F4B] via-[#0E1F4B]/20 to-transparent" />
             </div>
           </Reveal>
 
           {/* Right: White Overlay Card with Benefits Grid */}
           <Reveal delay={150} className="lg:col-span-6">
             <div className="rounded-3xl bg-white/95 backdrop-blur-sm p-6 sm:p-8 shadow-2xl">
-              <p className="text-xs font-bold text-[#F1701A] uppercase tracking-wider mb-5">Why Use Manpower Bids?</p>
+              <p className="text-xs font-bold text-[#F1701A] uppercase tracking-wider mb-5 text-center sm:text-left">Why Use Manpower Bids?</p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6">
                 {data.benefits.map((benefit, idx) => (
-                  <div key={idx} className="flex items-start gap-3">
+                  <div key={idx} className="flex flex-col items-center text-center sm:flex-row sm:items-start sm:text-left gap-3">
                     <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F1701A]/10 text-[#F1701A]">
                       <benefit.icon size={17} />
                     </div>
@@ -838,12 +875,12 @@ function SupplierNetworkSection({ onOpenModal }) {
             <Reveal
               key={idx}
               delay={idx * 150}
-              className="rounded-3xl border border-[#0E1F4B]/15 bg-white p-8 lg:p-10 shadow-sm transition-all duration-300 hover:border-[#F1701A] hover:shadow-xl flex flex-col justify-between"
+              className="rounded-3xl border border-[#0E1F4B]/15 bg-white p-6 sm:p-8 lg:p-10 shadow-sm transition-all duration-300 hover:border-[#F1701A] hover:shadow-xl flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between border-b border-[#0E1F4B]/10 pb-6 mb-6">
-                  <div className="flex items-center gap-4">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0E1F4B] text-white">
+                <div className="flex flex-col items-center text-center sm:flex-row sm:items-center sm:text-left sm:justify-between border-b border-[#0E1F4B]/10 pb-6 mb-6 gap-4 sm:gap-0">
+                  <div className="flex flex-col items-center text-center sm:flex-row sm:items-center sm:text-left gap-3 sm:gap-4">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#0E1F4B] text-white">
                       <item.icon size={26} />
                     </div>
                     <div>
@@ -853,7 +890,7 @@ function SupplierNetworkSection({ onOpenModal }) {
                   </div>
                 </div>
 
-                <div className="space-y-6">
+                <div className="space-y-6 text-center sm:text-left">
                   <div>
                     <h4 className="font-bold text-[#0E1F4B]/60 text-xs uppercase tracking-wider">About Channel</h4>
                     <p className="mt-1 text-sm text-[#0E1F4B]/80 leading-relaxed font-medium">{item.about}</p>
@@ -893,7 +930,7 @@ function ProcurementCategoriesSection({ onOpenModal }) {
     <section id="procurement-categories" className="py-20 lg:py-28 bg-[#FFFFFF] border-t border-[#0E1F4B]/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <Reveal>
+          <Reveal className="text-center sm:text-left">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#0E1F4B]/20 bg-white px-4 py-1.5 text-xs font-bold text-[#0E1F4B] mb-3">
               <Package size={14} className="text-[#F1701A]" />
               FULL-SPECTRUM DIRECTORY
@@ -901,7 +938,7 @@ function ProcurementCategoriesSection({ onOpenModal }) {
             <h2 className="text-3xl font-extrabold text-[#0E1F4B] sm:text-4xl lg:text-5xl">
               Procurement Categories
             </h2>
-            <p className="mt-2 text-base text-[#0E1F4B]/80 font-medium max-w-xl">
+            <p className="mt-2 text-base text-[#0E1F4B]/80 font-medium max-w-xl mx-auto sm:mx-0">
               Select between building materials and technical construction manpower trades.
             </p>
           </Reveal>
@@ -935,16 +972,16 @@ function ProcurementCategoriesSection({ onOpenModal }) {
                 <Reveal
                   key={pIdx}
                   delay={(pIdx % 4) * 80}
-                  className="group flex flex-col justify-between rounded-2xl border border-[#0E1F4B]/15 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#F1701A] hover:shadow-lg"
+                  className="group flex flex-col items-center text-center sm:items-start sm:text-left justify-between rounded-2xl border border-[#0E1F4B]/15 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#F1701A] hover:shadow-lg"
                 >
-                  <div>
+                  <div className="flex flex-col items-center sm:items-start">
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFF3EA] text-[#F1701A] transition-colors group-hover:bg-[#F1701A] group-hover:text-white">
                       <prod.icon size={22} />
                     </div>
                     <h3 className="mt-4 text-lg font-bold text-[#0E1F4B]">{prod.name}</h3>
                     <p className="mt-1 text-xs text-[#0E1F4B]/70 font-medium leading-relaxed">{prod.spec}</p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-[#0E1F4B]/10">
+                  <div className="mt-4 pt-3 border-t border-[#0E1F4B]/10 w-full">
                     <span className="text-[11px] font-bold text-[#0E1F4B]/60">{prod.count}</span>
                   </div>
                 </Reveal>
@@ -967,13 +1004,13 @@ function ProcurementCategoriesSection({ onOpenModal }) {
                 <Reveal
                   key={mIdx}
                   delay={(mIdx % 4) * 80}
-                  className="group flex flex-col justify-between rounded-2xl border border-[#0E1F4B]/15 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#F1701A] hover:shadow-lg"
+                  className="group flex flex-col items-center text-center sm:items-start sm:text-left justify-between rounded-2xl border border-[#0E1F4B]/15 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#F1701A] hover:shadow-lg"
                 >
-                  <div>
+                  <div className="flex flex-col items-center sm:items-start w-full">
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0E1F4B]/10 text-[#0E1F4B] transition-colors group-hover:bg-[#0E1F4B] group-hover:text-white">
                       <mp.icon size={22} />
                     </div>
-                    <div className="mt-4 flex items-center justify-between">
+                    <div className="mt-4 flex flex-col items-center gap-1 sm:flex-row sm:items-center sm:justify-between w-full">
                       <h3 className="text-lg font-bold text-[#0E1F4B]">{mp.name}</h3>
                       <span className="text-[10px] uppercase font-bold text-[#0E1F4B] bg-[#0E1F4B]/10 px-2 py-0.5 rounded">
                         {mp.tag}
@@ -981,7 +1018,7 @@ function ProcurementCategoriesSection({ onOpenModal }) {
                     </div>
                     <p className="mt-1 text-xs text-[#0E1F4B]/70 font-medium leading-relaxed">{mp.spec}</p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-[#0E1F4B]/10">
+                  <div className="mt-4 pt-3 border-t border-[#0E1F4B]/10 w-full">
                     <span className="text-[11px] font-bold text-[#F1701A]">Available Crews</span>
                   </div>
                 </Reveal>
@@ -1028,9 +1065,9 @@ function WhyChooseSection() {
             <Reveal
               key={idx}
               delay={idx * 150}
-              className="rounded-3xl border border-[#0E1F4B]/15 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#F1701A] hover:shadow-xl"
+              className="rounded-3xl border border-[#0E1F4B]/15 bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#F1701A] hover:shadow-xl text-center sm:text-left"
             >
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0E1F4B] text-white mb-6">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0E1F4B] text-white mb-6 mx-auto sm:mx-0">
                 <item.icon size={26} />
               </div>
               <h3 className="text-xl font-bold text-[#0E1F4B]">{item.title}</h3>
@@ -1063,22 +1100,19 @@ function TestimonialsSection() {
           </p>
         </div>
 
-        {/* 2-Card Grid with Overlapping Portraits */}
-        <div className="grid gap-12 sm:gap-16 md:grid-cols-2 max-w-5xl mx-auto pt-4">
+        {/* 2-Card Grid with Overlapping Portraits.
+            The avatar overhangs the card's left edge via a negative offset,
+            so on md/tablet widths (where side padding is tightest) that
+            offset is scaled down to keep the photo from running off-screen. */}
+        <div className="grid gap-y-12 gap-x-10 sm:gap-x-12 md:grid-cols-2 max-w-5xl mx-auto pt-4 px-6 sm:px-8 md:px-4 lg:px-0">
           {TESTIMONIALS.slice(0, 2).map((t, idx) => (
             <Reveal
               key={idx}
               delay={idx * 150}
-              className="relative bg-white rounded-3xl p-8 shadow-[0_15px_30px_-5px_rgba(0,0,0,0.05)] border border-slate-100 flex flex-col sm:flex-row items-center gap-6 sm:pl-20 mt-10 sm:mt-0"
+              className="relative bg-white rounded-3xl p-8 shadow-[0_15px_30px_-5px_rgba(0,0,0,0.05)] border border-slate-100 flex flex-col sm:flex-row items-center gap-6 sm:pl-14 md:pl-16 lg:pl-20 mt-10 sm:mt-0"
             >
               {/* Overlapping Avatar Image */}
-              <div className="sm:absolute sm:-left-12 sm:top-1/2 sm:-translate-y-1/2 shrink-0">
-                <img
-                  src={t.image}
-                  alt={t.name}
-                  className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-white object-cover shadow-xl"
-                />
-              </div>
+
 
               {/* Card Details */}
               <div className="flex-grow space-y-3 text-center sm:text-left">
@@ -1121,7 +1155,7 @@ function CTASection({ onOpenModal }) {
     <section className="py-20 lg:py-24 bg-[#FFFFFF] relative">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Clean solid dark blue CTA container with NO background dot grid */}
-        <div className="rounded-3xl bg-[#0E1F4B] p-10 lg:p-16 text-white text-center shadow-2xl relative overflow-hidden border border-[#0E1F4B]">
+        <div className="rounded-3xl bg-[#0E1F4B] p-8 sm:p-10 lg:p-16 text-white text-center shadow-2xl relative overflow-hidden border border-[#0E1F4B]">
           <Reveal className="relative max-w-3xl mx-auto space-y-6">
             <span className="inline-block rounded-full bg-[#F1701A]/20 border border-[#F1701A] px-4 py-1.5 text-xs font-bold text-[#F1701A] uppercase tracking-wider">
               START YOUR PROCUREMENT
@@ -1135,25 +1169,25 @@ function CTASection({ onOpenModal }) {
               Whether you need bulk building materials, skilled trade manpower, or want to register as an authorized supplier, submit your details today.
             </p>
 
-            <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
+            <div className="pt-4 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
               <button
                 onClick={() => onOpenModal("Builder Bid")}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#F1701A] px-8 py-4 text-base font-bold text-white shadow-lg transition-all hover:bg-[#d65e10] hover:-translate-y-0.5"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#F1701A] px-8 py-4 text-base font-bold text-white shadow-lg transition-all hover:bg-[#d65e10] hover:-translate-y-0.5"
               >
                 Submit a Bid
                 <ArrowRight size={18} />
               </button>
 
-              <button
+              {/* <button
                 onClick={() => onOpenModal("Material Supply Registration")}
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-8 py-4 text-base font-bold text-[#0E1F4B] transition-all hover:bg-slate-100 hover:-translate-y-0.5"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-white px-8 py-4 text-base font-bold text-[#0E1F4B] transition-all hover:bg-slate-100 hover:-translate-y-0.5"
               >
                 Register Now
-              </button>
+              </button> */}
 
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-8 py-4 text-base font-bold text-white transition-all hover:bg-white/20"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-8 py-4 text-base font-bold text-white transition-all hover:bg-white/20"
               >
                 Contact Us
               </Link>

@@ -10,6 +10,12 @@ import {
   Users,
   Truck,
   LayoutGrid,
+  Wrench,
+  Briefcase,
+  ClipboardList,
+  FileText,
+  Send,
+  FileCheck,
 } from "lucide-react";
 const NAV_LINKS = [
   { label: "Home", to: "/" },
@@ -20,6 +26,7 @@ const NAV_LINKS = [
     children: [
       { label: "Builder Bids", to: "/bids/builder", icon: Building2 },
       { label: "Sub-Contractor Bids", to: "/bids/sub-contractor", icon: HardHat },
+      { label: "Tender Submission", to: "/tender-submission", icon: Briefcase },
     ],
   },
   { label: "Procurement", to: "/procurement" },
@@ -28,11 +35,15 @@ const NAV_LINKS = [
     label: "Registration",
     menuTitle: "All Registrations",
     children: [
-      { label: "Builder Bid Registration", to: "/registration/builder-bid", icon: Building2 },
+      { label: "Builder Bid Registration", to: "/BuilderBidRegistration", icon: Building2 },
       { label: "Sub-Contractor Bid Registration", to: "/registration/sub-contractor-bid", icon: HardHat },
-      { label: "Manpower Requirement Registration", to: "/registration/manpower-requirement", icon: UserSquare2 },
-      { label: "Manpower Supply Registration", to: "/registration/manpower-supply", icon: Users },
+      { label: "Labour Requirement Registration", to: "/registration/manpower-requirement", icon: UserSquare2 },
+      { label: "Labour Supply Registration", to: "/registration/manpower-supply", icon: Users },
       { label: "Material Supply Registration", to: "/registration/material-supply", icon: Truck },
+      { label: "Equipment Rental Registration", to: "/registration/equipment-rental", icon: Wrench },
+      { label: "Consultant Registration", to: "/registration/consultant", icon: Briefcase },
+      { label: "Tender Submission", to: "/tender-submission", icon: Briefcase },
+      { label: "Contractor Bid Submission", to: "/contractor-bid-submission", icon: Briefcase },
     ],
   },
   { label: "Contact us", to: "/contact" },
@@ -47,7 +58,7 @@ export default function Header({
   const [openMobileDropdown, setOpenMobileDropdown] = useState(null);
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-sm animate-fade-down">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200/80 shadow-sm animate-fade-down">
       <div className="flex w-full items-center justify-between py-2 pl-0 pr-4 lg:pr-8">
 
         {/* Logo */}
@@ -56,7 +67,7 @@ export default function Header({
           className="ml-4 flex shrink-0 items-center lg:ml-8"
         >
           <img
-            src="/bulid.png"
+            src="/product-images/build.png"
             alt="Build Bids India"
             className="h-24 w-auto object-contain"
           />
@@ -67,8 +78,30 @@ export default function Header({
           {NAV_LINKS.map((link) => {
             if (link.children) {
               const isOpen = openDesktopDropdown === link.label;
+
+              // Bids: only 2 items, show them side-by-side as a 2-column grid.
+              // Registration: 9 items, give it a wider panel with 2 columns
+              // so the list isn't one long single-column strip.
+              const isBids = link.label === "Bids";
+              const isRegistration = link.label === "Registration";
+
               const cols = "grid-cols-1";
-              const panelWidth = "w-[340px]";
+
+              // Registration panel: automatically sized to fit the content snuggly
+              // with a maximum fallback to prevent viewport overflow on narrow screens.
+              const panelWidth = isRegistration
+                ? "w-max max-w-[92vw]"
+                : isBids
+                ? "w-[300px]"
+                : "w-[340px]";
+
+              // Registration panel: centered directly under the trigger
+              // button instead of being pushed off to one side.
+              const panelAlign = isRegistration
+                ? "left-1/2 -translate-x-1/2"
+                : isBids
+                ? "left-0 -translate-x-28"
+                : "left-0";
 
               return (
                 <div
@@ -92,11 +125,11 @@ export default function Header({
 
                   {isOpen && (
                     <div
-                      className={`absolute right-0 top-full pt-3 ${panelWidth}`}
+                      className={`absolute ${panelAlign} top-full pt-3 ${panelWidth}`}
                     >
                       <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xl">
                         {/* Header row */}
-                        <div className="flex items-center gap-2 border-b border-gray-100 bg-gray-50 px-5 py-3">
+                        <div className="flex items-center gap-2 border-b border-gray-100 bg-gray-50 px-10 py-3">
                           <LayoutGrid size={16} className="text-[#0E1F4B]" />
                           <span className="text-sm font-bold text-[#0E1F4B]">
                             {link.menuTitle}
@@ -104,27 +137,30 @@ export default function Header({
                         </div>
 
                         {/* Grid of items */}
-                        <div className={`grid ${cols} gap-1 p-3`}>
+                        <div className={`grid ${cols} gap-1 py-3 px-4`}>
                           {link.children.map((child) => {
                             const Icon = child.icon;
                             return (
                               <NavLink
                                 key={child.label}
                                 to={child.to}
+                                onClick={() => setOpenDesktopDropdown(null)}
                                 className={({ isActive }) =>
-                                  `flex items-start gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${
+                                  `flex items-center gap-3 rounded-lg px-6 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap ${
                                     isActive
                                       ? "bg-[#FFF3EA] text-[#F1701A]"
                                       : "text-gray-700 hover:bg-gray-50"
                                   }`
                                 }
                               >
-                                {Icon && (
-                                  <Icon
-                                    size={18}
-                                    className="mt-0.5 shrink-0 text-[#F1701A]"
-                                  />
-                                )}
+                                <span className="flex w-5 shrink-0 items-center justify-center">
+                                  {Icon && (
+                                    <Icon
+                                      size={17}
+                                      className="text-[#F1701A]"
+                                    />
+                                  )}
+                                </span>
                                 <span className="leading-snug">{child.label}</span>
                               </NavLink>
                             );

@@ -126,10 +126,10 @@ function RevealText({ text, className = "", step = 55, baseDelay = 0 }) {
 /* Contact details — single source of truth                            */
 /* ------------------------------------------------------------------ */
 const CONTACT = {
-  email: "surshkk@gmail.com",
-  phoneDisplay: "+91 94447 72510",
-  phoneTel: "+919444772510",
-  whatsappNumber: "919444772510", // country code + number, no symbols
+  email: "admin@buildbidsindia.com",
+  phoneDisplay: "+91 94442 81410",
+  phoneTel: "+919444281410",
+  whatsappNumber: "919444281410", // country code + number, no symbols
 };
 
 const CONTACT_METHODS = [
@@ -176,7 +176,7 @@ export default function ContactPage() {
 /* ------------------------------------------------------------------ */
 function ContactHero() {
   return (
-    <section className="relative overflow-hidden bg-[#0E1F4B] py-14 sm:py-20 lg:py-28">
+    <section className="relative overflow-hidden bg-[#0E1F4B] py-10 lg:py-14">
       <div className="absolute inset-0 bg-[radial-gradient(#1e2f63_1px,transparent_1px)] [background-size:26px_26px] opacity-50 pointer-events-none" />
       <div className="absolute -top-20 right-0 h-72 w-72 rounded-full bg-[#F1701A]/20 blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-1/3 h-56 w-56 rounded-full bg-[#F1701A]/10 blur-3xl pointer-events-none" />
@@ -304,11 +304,11 @@ function ContactFormSection() {
     // this opens the chat with everything already typed in, one tap from sent.
     const waText =
       `New enquiry from the website%0A%0A` +
-      `*Name:* ${encodeURIComponent(entry.name)}%0A` +
-      `*Phone:* ${encodeURIComponent(entry.phone)}%0A` +
-      (entry.email ? `*Email:* ${encodeURIComponent(entry.email)}%0A` : "") +
-      `*Category:* ${encodeURIComponent(entry.category || "Not specified")}%0A` +
-      `*Message:* ${encodeURIComponent(entry.message || "-")}`;
+      `Name: ${encodeURIComponent(entry.name)}%0A` +
+      `Phone: ${encodeURIComponent(entry.phone)}%0A` +
+      (entry.email ? `Email: ${encodeURIComponent(entry.email)}%0A` : "") +
+      `Category: ${encodeURIComponent(entry.category || "Not specified")}%0A` +
+      `Message: ${encodeURIComponent(entry.message || "-")}`;
 
     const waUrl = `https://wa.me/${CONTACT.whatsappNumber}?text=${waText}`;
     window.open(waUrl, "_blank", "noopener,noreferrer");
